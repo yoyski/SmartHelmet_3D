@@ -73,7 +73,7 @@ function clip(file,text){
 }
 line=(who,file,text)=>{const id=run;
  queue=queue.then(()=>new Promise(done=>{
-  if(id!==run)return done();
+  if(id!==run||who!=='Helmet')return done(); // the rider stays silent, only the helmet speaks
   const name=who==='Helmet'?clip(file,text):null,words=name?CLIPS[name]:text;
   sub.textContent=who+': '+words+(name&&name.startsWith('status')?' ('+read('hv')+' bpm)':'');
   let timer,over=false,spoken=false;
