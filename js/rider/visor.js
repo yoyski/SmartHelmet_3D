@@ -20,6 +20,14 @@ visor.innerHTML=`<svg viewBox="0 0 1000 600" preserveAspectRatio="none" style="w
 <path d="M440 582 H560 M455 592 H545" stroke="#3a424e" stroke-width="4" vector-effect="non-scaling-stroke"/>
 </svg>`;
 
+// Tall (phone) screens keep the same visor proportions, fitted to the width and centred
+const svg=visor.querySelector('svg'),shell=svg.querySelector('path[fill-rule]');
+shell.setAttribute('d','M-2000-3000H3000V3600H-2000Z '+OPEN); // dark surround above and below
+function shape(){const portrait=innerHeight>innerWidth;
+ svg.setAttribute('viewBox',portrait?'30 0 940 600':'0 0 1000 600');
+ svg.setAttribute('preserveAspectRatio',portrait?'xMidYMid meet':'none')}
+addEventListener('resize',shape);shape();
+
 const css=document.createElement('style');
 css.textContent=`
 #caption{display:none!important}
@@ -37,6 +45,7 @@ body.visor-on #info,body.visor-on #hud,body.visor-on #speedbox,body.visor-on #vi
 @media(max-width:700px){#glass{left:8vw;top:18vh;width:140px;font-size:10px;max-height:calc(82vh - 175px)}#glass .r b{font-size:11px}#glasswrap button{left:8px;font-size:11px}}
 @media(max-height:500px){#glass{top:16vh;width:270px;column-count:2;max-height:calc(84vh - 80px);font-size:10px}#glass .r b{font-size:11px}#glasswrap button{bottom:70px}}
 `;
+css.textContent+='@media (orientation:portrait){#glass{left:9vw;right:auto;top:calc(50% - 20vw);width:31vw;max-height:34vw;padding:1.2vw 1.8vw;font-size:2vw;column-count:1;background:rgba(8,20,30,.45)}#glass h4{margin:0 0 .3vw;font-size:1.9vw;letter-spacing:1px}#glass .r{padding:0;line-height:1.3}#glass .r b{font-size:2.1vw}#glass p{margin:.6vw 0 0;line-height:1.2;font-size:1.9vw}}';
 document.head.append(css);
 
 const glass=document.createElement('div');glass.id='glass';document.body.append(glass);

@@ -19,8 +19,8 @@ body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
  #ring{top:38%!important}
  #dock{left:0!important;right:0!important;bottom:calc(6px + env(safe-area-inset-bottom,0px))!important}
  #dock #caption{font-size:12px!important;padding:5px 10px!important}
- #dock #menu{align-self:stretch;flex-wrap:nowrap!important;justify-content:flex-start!important;overflow-x:auto;padding:0 8px!important;touch-action:pan-x;-webkit-overflow-scrolling:touch}
- #dock #menu button{flex:0 0 auto;font-size:13px!important;padding:11px 14px!important}
+ #dock #menu{align-self:stretch;flex-wrap:wrap!important;justify-content:center!important;overflow:visible;padding:0 6px!important}
+ #dock #menu button{flex:0 0 auto;font-size:12px!important;padding:8px 10px!important}
 }
 @media (max-height:500px){
  #info{top:8px!important;width:200px!important}
@@ -30,6 +30,7 @@ body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
  #dock #caption{display:none!important}
 }`;
 document.head.append(css);
+css.textContent+='@media (orientation:portrait) and (max-width:700px){body.visor-on #hotwrap button{left:auto!important;right:8px!important;top:calc(56px + env(safe-area-inset-top,0px))!important}}';
 
 // Button that shows or hides the readings on small screens
 const wrap=document.createElement('div'),btn=document.createElement('button');
@@ -38,6 +39,6 @@ btn.onclick=()=>{document.body.classList.toggle('vitals');btn.blur()};
 wrap.append(btn);document.body.append(wrap);
 
 // Tall screens: zoom the camera out so the road and traffic still fit
-function fit(){C.aspect=innerWidth/innerHeight;C.zoom=C.aspect<1?.7:1;C.updateProjectionMatrix();R.setSize(innerWidth,innerHeight)}
+function fit(){C.aspect=innerWidth/innerHeight;C.zoom=C.aspect<1?.85:1;C.updateProjectionMatrix();R.setSize(innerWidth,innerHeight)}
 addEventListener('resize',fit);fit();
 })();
